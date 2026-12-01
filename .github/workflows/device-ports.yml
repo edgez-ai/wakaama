@@ -1,0 +1,16 @@
+name: Device port tests
+on: [push, pull_request]
+jobs:
+  native-ports:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        compiler: [gcc, clang]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Configure device port tests
+        run: cmake -S examples/device -B build-device-ports
+      - name: Test shared objects and STM32 adapter under sanitizers
+        run: ctest --test-dir build-device-ports --output-on-failure
+        env:
+          CC: ${{ matrix.compiler }}

@@ -759,7 +759,7 @@ void display_server_object(lwm2m_object_t *object) {
     while (serverInstance != NULL) {
         fprintf(stdout, "    /%u/%u: instanceId: %u, shortServerId: %u, lifetime: %u, storing: %s, binding: %s",
                 object->objID, serverInstance->instanceId, serverInstance->instanceId, serverInstance->shortServerId,
-                serverInstance->lifetime, serverInstance->storing ? "true" : "false", serverInstance->binding);
+                (unsigned)serverInstance->lifetime, serverInstance->storing ? "true" : "false", serverInstance->binding);
 #ifndef LWM2M_VERSION_1_0
         if (serverInstance->registrationPriorityOrder >= 0)
             fprintf(stdout, ", registrationPriorityOrder: %d", serverInstance->registrationPriorityOrder);

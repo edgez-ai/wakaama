@@ -300,3 +300,8 @@ Options:
  * ``./build-bootstrap/bootstrap_server [Options]``
 
 Refer to [examples/bootstrap_server/README](./examples/bootstrap_server/README) for more information.
+
+## EdgeZ device ports
+
+See [device implementations](examples/device/README.md) for shared camera/WNM
+objects, the STM32N6 port, and the contract for adding other chips.

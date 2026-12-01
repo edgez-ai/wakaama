@@ -725,7 +725,7 @@ void lwm2m_handle_packet(lwm2m_context_t *contextP, uint8_t *buffer, size_t leng
                 bool is_blockwise_non_observe = false;
                 if (IS_OPTION(message, COAP_OPTION_BLOCK2) && message->block2_more) {
                     fprintf(stderr, "[DBG-SRV] BLOCK2 detected: num=%u more=%u size=%u\r\n",
-                            message->block2_num, message->block2_more, message->block2_size);
+                            (unsigned)message->block2_num, (unsigned)message->block2_more, (unsigned)message->block2_size);
                     
                     /* Only use block-wise retry path for non-observe responses */
                     if (!IS_OPTION(message, COAP_OPTION_OBSERVE)) {
